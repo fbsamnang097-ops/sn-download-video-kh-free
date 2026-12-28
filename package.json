@@ -81,17 +81,22 @@
     },
     "win": {
       "target": [
-        "msi"
+        "nsis"
       ],
       "artifactName": "SN-Downloads-video-KH-free-Setup-${version}.${ext}"
     },
-    "msi": {
+    "nsis": {
       "oneClick": false,
       "perMachine": false,
-      "warningsAsErrors": false,
-      "createDesktopShortcut": true,
+      "allowElevation": true,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": "always",
       "createStartMenuShortcut": true,
-      "upgradeCode": "A7F4B2D8-15E8-4D92-9C50-4D0D5E8B72A1"
+      "runAfterFinish": true,
+      "deleteAppDataOnUninstall": true,
+      "include": "electron/installer.nsh",
+      "guid": "{A7F4B2D8-15E8-4D92-9C50-4D0D5E8B72A1}",
+      "uninstallDisplayName": "SN-Downloads-video-KH-free ${version}"
     }
   }
 }
