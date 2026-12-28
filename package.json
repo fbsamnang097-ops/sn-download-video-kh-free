@@ -77,17 +77,9 @@
     },
     "win": {
       "target": [
-        "msi"
+        "nsis"
       ],
-      "artifactName": "SN-Download-Video-Kh-free-win64.${ext}"
-    },
-    "msi": {
-      "oneClick": false,
-      "perMachine": false,
-      "warningsAsErrors": false,
-      "createDesktopShortcut": true,
-      "createStartMenuShortcut": true,
-      "upgradeCode": "A7F4B2D8-15E8-4D92-9C50-4D0D5E8B72A1"
+      "artifactName": "SN-Download-Video-Kh-free-Setup-${version}.${ext}"
     },
     "nsis": {
       "oneClick": false,
