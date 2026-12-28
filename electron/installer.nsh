@@ -8,6 +8,10 @@
   FileOpen $0 "$INSTDIR\.show-aba-support" w
   FileWrite $0 "1"
   FileClose $0
+  WriteRegStr SHELL_CONTEXT "Software\Microsoft\Windows\CurrentVersion\Uninstall\{A7F4B2D8-15E8-4D92-9C50-4D0D5E8B72A1}" "DisplayName" "SN-Downloads-video-KH-free"
+  WriteRegStr SHELL_CONTEXT "Software\Microsoft\Windows\CurrentVersion\Uninstall\{A7F4B2D8-15E8-4D92-9C50-4D0D5E8B72A1}" "DisplayVersion" "${VERSION}"
+  WriteRegStr SHELL_CONTEXT "Software\Microsoft\Windows\CurrentVersion\Uninstall\{A7F4B2D8-15E8-4D92-9C50-4D0D5E8B72A1}" "Publisher" "Mr. Samnang"
+  WriteRegStr SHELL_CONTEXT "Software\Microsoft\Windows\CurrentVersion\Uninstall\{A7F4B2D8-15E8-4D92-9C50-4D0D5E8B72A1}" "InstallLocation" "$INSTDIR"
 !macroend
 
 !macro customFinishPage

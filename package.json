@@ -1,6 +1,6 @@
 {
   "name": "sn-downloads-video-kh-free",
-  "version": "1.0.1",
+  "version": "1.0.4",
   "private": true,
   "description": "Local video download, preview, and MP3 conversion workspace",
   "author": {
@@ -15,9 +15,10 @@
     "build:mac": "npm run build && electron-builder --mac",
     "build:win": "npm run build && electron-builder --win",
     "build:all": "npm run build && electron-builder --mac --win",
-    "release:patch": "npm version patch --no-git-tag-version && npm run build:all",
-    "release:minor": "npm version minor --no-git-tag-version && npm run build:all",
-    "release:major": "npm version major --no-git-tag-version && npm run build:all",
+    "release:prepare": "node scripts/prepare-release.js",
+    "release:patch": "node scripts/prepare-release.js && npm version patch --no-git-tag-version && node scripts/prepare-release.js && npm run build:all",
+    "release:minor": "node scripts/prepare-release.js && npm version minor --no-git-tag-version && node scripts/prepare-release.js && npm run build:all",
+    "release:major": "node scripts/prepare-release.js && npm version major --no-git-tag-version && node scripts/prepare-release.js && npm run build:all",
     "postinstall": "electron-builder install-app-deps"
   },
   "dependencies": {
@@ -85,6 +86,7 @@
     },
     "nsis": {
       "oneClick": false,
+      "differentialPackage": false,
       "guid": "{A7F4B2D8-15E8-4D92-9C50-4D0D5E8B72A1}",
       "include": "electron/installer.nsh",
       "perMachine": false,

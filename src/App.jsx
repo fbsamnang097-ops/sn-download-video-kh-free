@@ -164,7 +164,7 @@ function App() {
       return
     }
     if (/([?&]list=|\/playlist[/?]|\/channel[/?]|\/@[^/]+\/videos)/i.test(url)) {
-      setStatusMessage('Playlist or channel links are not supported. Paste one direct video link.')
+      setStatusMessage('Paste one direct video link, not a playlist or channel URL.')
       return
     }
     setFetching(true)

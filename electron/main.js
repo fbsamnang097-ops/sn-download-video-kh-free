@@ -297,52 +297,13 @@ ipcMain.handle('support:acknowledge', () => {
 
 ipcMain.handle('app:uninstall', async () => {
   if (process.platform === 'win32') {
-    const candidates = [
-      path.join(path.dirname(process.execPath), 'Uninstall SN-Downloads-video-KH-free.exe'),
-      path.join(path.dirname(process.execPath), 'Uninstall.exe'),
-      path.join(process.env.LOCALAPPDATA || '', 'Programs', 'SN-Downloads-video-KH-free', 'Uninstall SN-Downloads-video-KH-free.exe'),
-      path.join(process.env.LOCALAPPDATA || '', 'Programs', 'SN-Downloads-video-KH-free', 'Uninstall.exe'),
-    ].filter(Boolean)
-
-    let uninstaller = candidates.find((candidate) => fs.existsSync(candidate))
-    if (!uninstaller) {
-      const script = [
-        '$roots = @("HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall","HKCU:\\Software\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall")',
-        'foreach($root in $roots) {',
-        '  if(Test-Path $root) {',
-        '    Get-ChildItem $root -ErrorAction SilentlyContinue | ForEach-Object {',
-        '      $p = Get-ItemProperty $_.PSPath -ErrorAction SilentlyContinue',
-        '      if($p.DisplayName -like "*SN-Downloads-video-KH-free*" -and $p.UninstallString) { $p.UninstallString; break }',
-        '    }',
-        '  }',
-        '}',
-      ].join('; ')
-      uninstaller = await new Promise((resolve) => {
-        const result = spawn('powershell.exe', ['-NoProfile', '-NonInteractive', '-Command', script], { shell: false })
-        let stdout = ''
-        result.stdout.on('data', (chunk) => { stdout += chunk.toString() })
-        result.on('close', () => {
-          const line = stdout.trim().split(/\r?\n/).find((value) => value.trim())
-          if (!line) return resolve(null)
-          const match = line.match(/^"([^"]+)"/)
-          resolve(match ? match[1] : line.split(/\s+/)[0])
-        })
-        result.on('error', () => resolve(null))
-      })
+    try {
+      await shell.openExternal('ms-settings:appsfeatures')
+    } catch {
+      return { ok: false, error: 'Could not open Windows Apps settings.' }
     }
-
-    if (!uninstaller) {
-      return { ok: false, error: 'Windows uninstaller was not found. Use Settings > Apps > SN-Downloads-video-KH-free > Uninstall.' }
-    }
-
-    const child = spawn(uninstaller, ['/S'], {
-      detached: true,
-      shell: false,
-      stdio: 'ignore',
-    })
-    child.unref()
     setTimeout(() => app.quit(), 300)
-    return { ok: true }
+    return { ok: true, fallback: true }
   }
 
   if (process.platform === 'darwin') {
