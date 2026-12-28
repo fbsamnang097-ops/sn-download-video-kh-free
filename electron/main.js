@@ -456,19 +456,13 @@ ipcMain.handle('updates:install', async () => {
 
   try {
     if (process.platform === 'darwin') {
-      if (process.platform === 'darwin') {
-        setTimeout(() => {
-          if (mainWindow && !mainWindow.isDestroyed()) {
-            shell.openExternal('https://github.com/fbsamnang097-ops/sn-download-video-kh-free/releases/latest')
-            sendUpdateStatus({
-              type: 'update-error',
-              status: 'Automatic macOS install unavailable',
-              error: 'Download the macOS update, open the DMG or ZIP, and replace the app.',
-            })
-          }
-        }, 10000)
-      }
-      autoUpdater.quitAndInstall()
+      await shell.openExternal('https://github.com/fbsamnang097-ops/sn-download-video-kh-free/releases/latest')
+      sendUpdateStatus({
+        type: 'update-downloaded',
+        status: 'Mac update page opened. Download the DMG or ZIP to replace the app.',
+        version: windowsUpdateInfo?.version || app.getVersion(),
+        percent: 100,
+      })
       return { ok: true }
     }
     autoUpdater.quitAndInstall()
