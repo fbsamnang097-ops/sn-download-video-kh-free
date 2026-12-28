@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Thank you for installing</title>
+    <style>
+      :html, body { width: 100%; height: 100%; }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+        background:
+          radial-gradient(circle at 50% 20%, rgba(39, 137, 179, 0.14), transparent 36%),
+          #eef3f8;
+        font-family: Inter, "Segoe UI", Arial, sans-serif;
+      }
+      .card {
+        width: 390px;
+        max-width: calc(100vw - 32px);
+        padding: 18px 24px 22px;
+        border: 1px solid rgba(25, 66, 102, 0.12);
+        border-radius: 18px;
+        background: #fff;
+        box-shadow: 0 24px 70px rgba(27, 49, 73, 0.22);
+        text-align: center;
+      }
+      .brand { color: #174f75; font-size: 28px; font-weight: 900; letter-spacing: 2px; }
+      .brand span { color: #ef4f56; }
+      .kicker { margin-top: 8px; color: #7a8799; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 1.2px; }
+      h1 { margin: 5px 0 12px; color: #1a3154; font-size: 19px; }
+      .qr {
+        width: 270px;
+        max-width: 100%;
+        margin: 0 auto;
+        padding: 10px;
+        border: 1px solid rgba(25, 66, 102, 0.12);
+        border-radius: 12px;
+      }
+      .qr img { width: 100%; max-height: 320px; display: block; object-fit: contain; }
+      .name { height: 38px; display: flex; align-items: center; padding: 0 14px; border-radius: 8px 8px 0 0; color: #fff; background: #d32936; font-size: 13px; font-weight: 900; }
+      .accounts { margin-top: 12px; display: grid; gap: 8px; }
+      .accounts div { display: flex; justify-content: space-between; color: #647286; font-size: 12px; }
+      .accounts strong { color: #1a3154; }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <div class="brand">ABA <span>QR</span></div>
+      <div class="kicker">Support the developer</div>
+      <h1>Thank you for installing</h1>
+      <div class="qr">
+        <div class="name">SAMNANG SOM</div>
+        <img src="./assets/aba-qr.jpg" alt="ABA QR code" />
+      </div>
+      <div class="accounts">
+        <div><span>KHR account</span><strong>005 787 170</strong></div>
+        <div><span>USD account</span><strong>003 711 724</strong></div>
+      </div>
+    </main>
+  </body>
+</html>

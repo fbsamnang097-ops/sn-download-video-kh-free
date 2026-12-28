@@ -1,0 +1,5 @@
+#!/bin/sh
+
+APP_PATH="/Applications/SN-Downloads-video-KH-free.app"
+open -n -a "$APP_PATH" --args --show-support --force-support
+exit 0

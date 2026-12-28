@@ -1,0 +1,102 @@
+{
+  "name": "sn-downloads-video-kh-free",
+  "version": "1.0.1",
+  "private": true,
+  "description": "Local video download, preview, and MP3 conversion workspace",
+  "author": {
+    "name": "Mr. Samnang",
+    "email": "somsamnang01@gmail.com"
+  },
+  "main": "electron/main.js",
+  "scripts": {
+    "dev": "concurrently -k -s first \"vite --host 127.0.0.1\" \"wait-on http://127.0.0.1:5173 && cross-env ELECTRON_START_URL=http://127.0.0.1:5173 electron .\"",
+    "build": "vite build",
+    "preview": "vite preview",
+    "build:mac": "npm run build && electron-builder --mac",
+    "build:win": "npm run build && electron-builder --win",
+    "build:all": "npm run build && electron-builder --mac --win",
+    "release:patch": "npm version patch --no-git-tag-version && npm run build:all",
+    "release:minor": "npm version minor --no-git-tag-version && npm run build:all",
+    "release:major": "npm version major --no-git-tag-version && npm run build:all",
+    "postinstall": "electron-builder install-app-deps"
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.11",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.7.0",
+    "concurrently": "^9.2.1",
+    "cross-env": "^7.0.3",
+    "electron": "^37.2.6",
+    "electron-builder": "^26.0.12",
+    "vite": "^7.1.3",
+    "wait-on": "^8.0.4"
+  },
+  "build": {
+    "appId": "com.local.sn-downloads-video-kh-free",
+    "productName": "SN-Downloads-video-KH-free",
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "fbsamnang097-ops",
+        "repo": "sn-download-video-kh-free"
+      }
+    ],
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "tools",
+        "to": "tools"
+      },
+      {
+        "from": "public/support.html",
+        "to": "support.html"
+      },
+      {
+        "from": "public/assets/aba-qr.jpg",
+        "to": "assets/aba-qr.jpg"
+      }
+    ],
+    "directories": {
+      "output": "release"
+    },
+    "mac": {
+      "target": [
+        "dmg",
+        "pkg",
+        "zip"
+      ],
+      "category": "public.app-category.utilities"
+    },
+    "pkg": {
+      "scripts": "build/pkg-scripts"
+    },
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "artifactName": "SN-Downloads-video-KH-free-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "guid": "{A7F4B2D8-15E8-4D92-9C50-4D0D5E8B72A1}",
+      "include": "electron/installer.nsh",
+      "perMachine": false,
+      "removeDefaultUninstallWelcomePage": false,
+      "allowElevation": true,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": "always",
+      "createStartMenuShortcut": true,
+      "runAfterFinish": true,
+      "deleteAppDataOnUninstall": true,
+      "shortcutName": "SN-Downloads-video-KH-free",
+      "uninstallDisplayName": "SN-Downloads-video-KH-free ${version}"
+    }
+  }
+}
