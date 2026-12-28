@@ -455,7 +455,7 @@ ipcMain.handle('updates:install', async () => {
   }
 
   try {
-    autoUpdater.quitAndInstall(false, true)
+    autoUpdater.quitAndInstall()
     return { ok: true }
   } catch (error) {
     const message = error?.message || 'Unable to restart and install'
