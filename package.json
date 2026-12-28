@@ -1,6 +1,6 @@
 {
   "name": "sn-downloads-video-kh-free",
-  "version": "1.0.7",
+  "version": "1.0.8",
   "private": true,
   "description": "Local video download, preview, and MP3 conversion workspace",
   "author": {
@@ -53,10 +53,6 @@
     ],
     "extraResources": [
       {
-        "from": "tools",
-        "to": "tools"
-      },
-      {
         "from": "public/support.html",
         "to": "support.html"
       },
@@ -84,6 +80,14 @@
         "msi"
       ],
       "artifactName": "SN-Download-Video-Kh-free-win64.${ext}"
+    },
+    "msi": {
+      "oneClick": false,
+      "perMachine": false,
+      "warningsAsErrors": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "upgradeCode": "A7F4B2D8-15E8-4D92-9C50-4D0D5E8B72A1"
     },
     "nsis": {
       "oneClick": false,
