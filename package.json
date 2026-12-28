@@ -1,6 +1,6 @@
 {
   "name": "sn-downloads-video-kh-free",
-  "version": "1.0.8",
+  "version": "1.0.9",
   "private": true,
   "description": "Local video download, preview, and MP3 conversion workspace",
   "author": {
@@ -79,7 +79,7 @@
       "target": [
         "nsis"
       ],
-      "artifactName": "SN-Download-Video-Kh-free-Setup-${version}.${ext}"
+      "artifactName": "SN-Download-Video-Kh-free-win64.${ext}"
     },
     "nsis": {
       "oneClick": false,
