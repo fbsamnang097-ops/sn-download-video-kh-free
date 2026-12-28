@@ -17,7 +17,7 @@ if (fs.existsSync(msiWorkDir)) {
 }
 
 const keepNames = new Set([
-  `SN-Downloads-video-KH-free-Setup-${currentVersion}.exe`,
+  `SN-Downloads-video-KH-free-Setup-${currentVersion}.msi`,
   `SN-Downloads-video-KH-free-${currentVersion}.dmg`,
   `SN-Downloads-video-KH-free-${currentVersion}.pkg`,
   `SN-Downloads-video-KH-free-${currentVersion}-mac.zip`,
@@ -28,7 +28,7 @@ for (const entry of fs.readdirSync(releaseDir)) {
   if (entry.startsWith('.') || keepNames.has(entry)) continue
 
   if (
-    /^SN-Downloads-video-KH-free(?:[- ]\S*|.*)\.(exe|dmg|pkg|zip|blockmap)$/i.test(entry)
+    /^SN-Downloads-video-KH-free(?:[- ]\S*|.*)\.(msi|exe|dmg|pkg|zip|blockmap)$/i.test(entry)
     || /^latest(?:-mac)?\.yml$/i.test(entry)
   ) {
     const target = path.join(releaseDir, entry)
