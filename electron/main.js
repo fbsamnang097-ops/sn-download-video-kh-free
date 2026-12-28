@@ -7,6 +7,8 @@ const { autoUpdater } = require('electron-updater')
 let mainWindow
 let updateDownloadStarted = false
 let updateDownloaded = false
+let windowsUpdateInfo = null
+let windowsUpdatePath = ''
 const gotSingleInstanceLock = app.requestSingleInstanceLock()
 
 if (!gotSingleInstanceLock) {
@@ -174,6 +176,42 @@ async function checkForUpdates() {
     return { ok: false, error: 'Updates are checked in the packaged app.' }
   }
 
+  if (process.platform === 'win32') {
+    try {
+      const response = await fetch('https://api.github.com/repos/fbsamnang097-ops/sn-download-video-kh-free/releases/latest', {
+        headers: { 'Accept': 'application/vnd.github+json', 'User-Agent': 'SN-Downloads-video-KH-free' },
+      })
+      if (!response.ok) throw new Error(`GitHub release check failed (${response.status})`)
+      const release = await response.json()
+      const latestVersion = String(release?.tag_name || '').replace(/^v/, '')
+      const currentVersion = app.getVersion()
+      if (latestVersion && latestVersion !== currentVersion) {
+        const asset = (release.assets || []).find((item) => /\.msi$/i.test(item.name))
+        windowsUpdateInfo = { version: latestVersion, assetUrl: asset?.browser_download_url || '' }
+        sendUpdateStatus({
+          type: 'update-available',
+          status: 'A new update is available',
+          version: latestVersion,
+        })
+        sendNativeUpdateNotification(
+          'SN-Downloads-video-KH-free update',
+          `Version ${latestVersion} is available. Click Update Now.`,
+        )
+        return { ok: true }
+      }
+      sendUpdateStatus({
+        type: 'update-not-available',
+        status: 'You are using the latest version',
+        version: currentVersion,
+      })
+      return { ok: true }
+    } catch (error) {
+      const message = error?.message || 'Unable to check for updates'
+      sendUpdateStatus({ type: 'update-error', status: 'Update check failed', error: message })
+      return { ok: false, error: message }
+    }
+  }
+
   try {
     await autoUpdater.checkForUpdates()
     return { ok: true }
@@ -197,6 +235,7 @@ async function checkForUpdates() {
 }
 
 function setupAutoUpdater() {
+  if (process.platform !== 'darwin') return
   autoUpdater.autoDownload = false
   autoUpdater.autoInstallOnAppQuit = true
 
@@ -335,6 +374,45 @@ ipcMain.handle('updates:download', async () => {
     return { ok: false, error }
   }
 
+  if (process.platform === 'win32') {
+    if (!windowsUpdateInfo?.assetUrl) {
+      return { ok: false, error: 'The Windows update installer is not available.' }
+    }
+    updateDownloadStarted = true
+    sendUpdateStatus({ type: 'update-download-progress', status: 'Downloading update', percent: 0 })
+    try {
+      const response = await fetch(windowsUpdateInfo.assetUrl, {
+        headers: { 'User-Agent': 'SN-Downloads-video-KH-free' },
+      })
+      if (!response.ok) throw new Error(`Update download failed (${response.status})`)
+      const total = Number(response.headers.get('content-length') || 0)
+      const buffer = await response.arrayBuffer()
+      const bytes = Buffer.from(buffer)
+      windowsUpdatePath = path.join(app.getPath('temp'), `SN-Downloads-video-KH-free-${windowsUpdateInfo.version}.msi`)
+      fs.writeFileSync(windowsUpdatePath, bytes)
+      updateDownloadStarted = false
+      updateDownloaded = true
+      sendUpdateStatus({
+        type: 'update-downloaded',
+        status: 'Update downloaded and ready to install',
+        version: windowsUpdateInfo.version,
+        percent: 100,
+        total,
+        transferred: bytes.length,
+      })
+      sendNativeUpdateNotification(
+        'Update ready to install',
+        `Version ${windowsUpdateInfo.version} downloaded. Click Restart & Install.`,
+      )
+      return { ok: true }
+    } catch (error) {
+      updateDownloadStarted = false
+      const message = error?.message || 'Unable to download the update'
+      sendUpdateStatus({ type: 'update-error', status: 'Update download failed', error: message })
+      return { ok: false, error: message }
+    }
+  }
+
   updateDownloadStarted = true
   sendUpdateStatus({ type: 'update-download-progress', status: 'Starting update download', percent: 0 })
   try {
@@ -355,12 +433,46 @@ ipcMain.handle('updates:install', async () => {
     return { ok: false, error }
   }
 
+  if (process.platform === 'win32') {
+    if (!windowsUpdatePath || !fs.existsSync(windowsUpdatePath)) {
+      return { ok: false, error: 'The downloaded MSI installer was not found.' }
+    }
+    try {
+      const child = spawn('msiexec.exe', ['/i', windowsUpdatePath], {
+        detached: true,
+        shell: false,
+        windowsHide: false,
+        stdio: 'ignore',
+      })
+      child.unref()
+      setTimeout(() => app.quit(), 800)
+      return { ok: true }
+    } catch (error) {
+      const message = error?.message || 'Unable to start the MSI installer'
+      sendUpdateStatus({ type: 'update-error', status: 'Install failed', error: message })
+      return { ok: false, error: message }
+    }
+  }
+
   try {
     autoUpdater.quitAndInstall(false, true)
     return { ok: true }
   } catch (error) {
     const message = error?.message || 'Unable to restart and install'
-    sendUpdateStatus({ type: 'update-error', status: 'Install failed', error: message })
+    if (process.platform === 'darwin') {
+      try {
+        await shell.openExternal('https://github.com/fbsamnang097-ops/sn-download-video-kh-free/releases/latest')
+        sendUpdateStatus({
+          type: 'update-error',
+          status: 'Automatic macOS install unavailable',
+          error: 'Download the macOS update, open it, and replace the app.',
+        })
+      } catch {
+        sendUpdateStatus({ type: 'update-error', status: 'Restart failed', error: message })
+      }
+    } else {
+      sendUpdateStatus({ type: 'update-error', status: 'Restart failed', error: message })
+    }
     return { ok: false, error: message }
   }
 })
