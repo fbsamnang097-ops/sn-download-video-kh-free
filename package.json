@@ -81,9 +81,9 @@
     },
     "win": {
       "target": [
-        "nsis"
+        "msi"
       ],
-      "artifactName": "SN-Downloads-video-KH-free-Setup-${version}.${ext}"
+      "artifactName": "SN-Download-Video-Kh-free-win64.${ext}"
     },
     "nsis": {
       "oneClick": false,
