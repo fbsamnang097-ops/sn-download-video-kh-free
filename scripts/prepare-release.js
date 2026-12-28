@@ -11,12 +11,16 @@ if (!fs.existsSync(releaseDir)) {
   fs.mkdirSync(releaseDir, { recursive: true })
 }
 
+const msiWorkDir = path.join(releaseDir, '__msi-x64')
+if (fs.existsSync(msiWorkDir)) {
+  fs.rmSync(msiWorkDir, { recursive: true, force: true })
+}
+
 const keepNames = new Set([
   `SN-Downloads-video-KH-free-Setup-${currentVersion}.exe`,
   `SN-Downloads-video-KH-free-${currentVersion}.dmg`,
   `SN-Downloads-video-KH-free-${currentVersion}.pkg`,
   `SN-Downloads-video-KH-free-${currentVersion}-mac.zip`,
-  'latest.yml',
   'latest-mac.yml',
 ])
 
