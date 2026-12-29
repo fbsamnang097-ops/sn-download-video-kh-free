@@ -1,6 +1,6 @@
 {
   "name": "sn-downloads-video-kh-free",
-  "version": "1.0.9",
+  "version": "1.0.7",
   "private": true,
   "description": "Local video download, preview, and MP3 conversion workspace",
   "author": {
@@ -53,6 +53,10 @@
     ],
     "extraResources": [
       {
+        "from": "tools",
+        "to": "tools"
+      },
+      {
         "from": "public/support.html",
         "to": "support.html"
       },
@@ -77,22 +81,17 @@
     },
     "win": {
       "target": [
-        "nsis"
+        "msi"
       ],
-      "artifactName": "SN-Download-Video-Kh-free-win64.${ext}"
+      "artifactName": "SN-Downloads-video-KH-free-Setup-${version}.${ext}"
     },
-    "nsis": {
+    "msi": {
       "oneClick": false,
       "perMachine": false,
-      "allowElevation": true,
-      "allowToChangeInstallationDirectory": true,
-      "createDesktopShortcut": "always",
+      "warningsAsErrors": false,
+      "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
-      "runAfterFinish": true,
-      "deleteAppDataOnUninstall": true,
-      "include": "electron/installer.nsh",
-      "guid": "{A7F4B2D8-15E8-4D92-9C50-4D0D5E8B72A1}",
-      "uninstallDisplayName": "SN-Downloads-video-KH-free ${version}"
+      "upgradeCode": "A7F4B2D8-15E8-4D92-9C50-4D0D5E8B72A1"
     }
   }
 }
